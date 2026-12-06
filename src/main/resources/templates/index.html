@@ -50,43 +50,15 @@
 					</span>
 				</div>
 				
-				<fieldset class="form-field">
-			        <legend class="form-label">生年月日</legend>
-					
-					<div class="birth-date">
-						<select th:field="*{birthYear}">
-							<option value="">---</option>
-							<option th:each="year : ${#numbers.sequence(1940, 2026)}"
-										 th:value="${year}"
-										 th:text="${year}">
-							</option>
-						</select>
-						<span>年</span>
-						
-						<select th:field="*{birthMonth}">
-							<option value="">---</option>
-							<option th:each="month : ${#numbers.sequence(1, 12)}"
-										 th:value="${month}"
-										 th:text="${month}">
-							</option>
-						</select>
-						<span>月</span>
-						
-						<select th:field="*{birthDay}">
-							<option value="">---</option>
-							<option th:each="day : ${#numbers.sequence(1, 31)}"
-										th:value="${day}"
-										th:text="${day}">
-							</option>
-						</select>
-						<span>日</span>
-					</div>
-					
+				<div class="form-field">
+			        <label class="form-label" for="birthYMD">生年月日</label>
+					<input class="form-input" type="date"
+						th:field="*{birthYMD}" id="birthYMD" max="">
 					<span class="form-error"
-						 th:if="${#fields.hasErrors('birthDay')}"
-				     	 th:errors="*{birthDay}">
+						 th:if="${#fields.hasErrors('birthYMD')}"
+				     	 th:errors="*{birthYMD}">
 					</span>
-				</fieldset>
+				</div>
 		
 				<div class="form-field">
 			        <label class="form-label" for="height">身長</label>
